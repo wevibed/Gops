@@ -1,0 +1,69 @@
+name: Extract BH Appliances Website
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-project:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract website project
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ZIP_FILE="bh-appliances-client-preview.zip"
+
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "ERROR: $ZIP_FILE was not found in the repository root."
+            echo "Upload the ZIP to the top level of your GitHub repository, then run this workflow again."
+            exit 1
+          fi
+
+          mkdir -p /tmp/bh-appliances-extract
+          unzip -q "$ZIP_FILE" -d /tmp/bh-appliances-extract
+
+          PROJECT_PACKAGE="$(find /tmp/bh-appliances-extract -type f -name package.json -print -quit)"
+
+          if [ -z "$PROJECT_PACKAGE" ]; then
+            echo "ERROR: No package.json was found inside the ZIP."
+            exit 1
+          fi
+
+          PROJECT_DIR="$(dirname "$PROJECT_PACKAGE")"
+
+          # Copy the actual Vite project into the repository root.
+          # Keep GitHub workflow files and the repository's .git directory intact.
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            "$PROJECT_DIR"/ ./
+
+          # Remove the uploaded archive after successful extraction.
+          rm -f "$ZIP_FILE"
+
+          echo "Project extracted successfully."
+          echo "Project files now present:"
+          ls -la
+
+      - name: Commit extracted project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Extract BH Appliances website project"
+            git push
+          fi
