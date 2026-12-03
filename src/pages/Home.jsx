@@ -8,10 +8,6 @@ export default function Home() {
   const go = (e) => { e.preventDefault(); location.hash = `shop?q=${encodeURIComponent(q)}&cat=${cat}` }
   return (
     <>
-<<<<<<< HEAD
-=======
-      <div className="demo-notice"><strong>CLIENT PREVIEW</strong><span>Demo products, prices, stock and contact details are illustrative — replace with verified shop information before launch.</span></div>
->>>>>>> f1be53362563c2d0b1d1129b7a48c921a59300bd
       <section className="hero">
         <div className="hero-copy">
           <span className="eyebrow">HOUSEHOLD ELECTRICAL APPLIANCES</span>
@@ -22,13 +18,6 @@ export default function Home() {
         </div>
         <div className="hero-photo" role="img" aria-label="Household appliances displayed in a retail showroom" />
       </section>
-<<<<<<< HEAD
-=======
-      <section><div className="sh"><h2>Shop by category</h2><a href="#shop">View all products</a></div>
-        <div className="cats">{categories.map((c) => <a className="cat" key={c.id} href={`#shop?cat=${c.id}`}><img src={c.image} alt="" loading="lazy"/><span>{c.name}</span></a>)}</div>
-      </section>
-      <section><div className="sh"><h2>Featured products</h2><a href="#shop">View all</a></div><div className="grid">{products.filter((p) => p.featured).map((p) => <ProductCard key={p.id} product={p} />)}</div></section>
->>>>>>> f1be53362563c2d0b1d1129b7a48c921a59300bd
       <section><div className="sh"><h2>Find a product</h2></div>
         <form className="box f search-home" onSubmit={go}>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search appliances…" aria-label="Search products" />
@@ -36,13 +25,10 @@ export default function Home() {
           <button className="btn" type="submit">Search products</button>
         </form>
       </section>
-<<<<<<< HEAD
       <section><div className="sh"><h2>Shop by category</h2><a href="#shop">View all products</a></div>
         <div className="cats">{categories.map((c) => <a className="cat" key={c.id} href={`#shop?cat=${c.id}`}><img src={c.image} alt="" loading="lazy"/><span>{c.name}</span></a>)}</div>
       </section>
       <section><div className="sh"><h2>Featured products</h2><a href="#shop">View all</a></div><div className="grid">{products.filter((p) => p.featured).map((p) => <ProductCard key={p.id} product={p} />)}</div></section>
-=======
->>>>>>> f1be53362563c2d0b1d1129b7a48c921a59300bd
       <section><div className="sh"><h2>Why shop with us?</h2></div><div className="why"><div><b>Browse from anywhere</b><span>Explore a sample catalogue before visiting the shop.</span></div><div><b>Clear product prices</b><span>See illustrative prices before making an enquiry.</span></div><div><b>Harare CBD location</b><span>Find the general business area on the map.</span></div><div><b>Simple ordering</b><span>Build a basket and prepare your order for WhatsApp.</span></div></div></section>
       <LocationBlock />
     </>
